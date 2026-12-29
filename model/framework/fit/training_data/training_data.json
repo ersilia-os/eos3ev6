@@ -1,0 +1,61 @@
+{
+  "eos_id": "eos3ev6",
+  "slug": "ncats-cyp3a4",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "Each output averages 64 random forests. Each forest is trained on a balanced sample drawn with replacement, so it misses about 37% of the smaller class; together they cover the file. Compounds that are both substrate and inhibitor were left out of the inhibitor set.",
+  "licence_note": "The paper says it is a work of the U.S. Government, not protected by U.S. copyright. CC0 is kept from the October record.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "cyp3a4_inhib",
+      "status": "extracted",
+      "file": "data/cyp3a4_inhib.csv",
+      "n_rows": 2794,
+      "n_positives": 340,
+      "label_type": "binary",
+      "label_rule": "1 = CYP3A4 inhibitor (AC50 < 10 uM) and not a substrate; 0 = AC50 of 10 uM or more, substrate or not",
+      "n_excluded": 478,
+      "n_dropped": 1030,
+      "n_unparseable_smiles": 3,
+      "source": "http://web.archive.org/web/20221204060852if_/https://dmd.aspetjournals.org/highwire/filestream/77095/field_highwire_adjunct_files/0/DMD320R2_Supp2.xlsx",
+      "source_key": "sheet Data Used For QSAR Modeling",
+      "data_license": "CC0-1.0",
+      "data_license_source": "https://doi.org/10.1124/dmd.120.000320",
+      "data_license_basis": "paper-license",
+      "evidence": "tree root nodes of model_0 hold 3,766 and 680 rows, exactly twice the smaller class of the stored files. The paper's Methods describe the draw with replacement.",
+      "note": "2,794 labelled of 4,302 released (340 inhibitors). 1 = AC50 < 10 uM. 1,030 subs/inhib compounds excluded, as the authors excluded them. Matches Table 4; 3 SMILES unparseable by RDKit (kept)",
+      "confidence": "high"
+    },
+    {
+      "name": "cyp3a4_subs",
+      "status": "extracted",
+      "file": "data/cyp3a4_subs.csv",
+      "n_rows": 3974,
+      "n_positives": 1883,
+      "label_type": "binary",
+      "label_rule": "1 = CYP3A4 substrate, half-life <= 30 min; 0 = not",
+      "n_excluded": 328,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 3,
+      "source": "http://web.archive.org/web/20221204060852if_/https://dmd.aspetjournals.org/highwire/filestream/77095/field_highwire_adjunct_files/0/DMD320R2_Supp2.xlsx",
+      "source_key": "sheet Data Used For QSAR Modeling",
+      "data_license": "CC0-1.0",
+      "data_license_source": "https://doi.org/10.1124/dmd.120.000320",
+      "data_license_basis": "paper-license",
+      "evidence": "tree root nodes of model_0 hold 3,766 and 680 rows, exactly twice the smaller class of the stored files. The paper's Methods describe the draw with replacement.",
+      "note": "3,974 labelled of 4,302 released (1,883 substrates). 1 = high clearance (supersome half-life <= 30 min). Counts reproduce the paper's Table 4; 3 SMILES unparseable by RDKit (kept)",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
